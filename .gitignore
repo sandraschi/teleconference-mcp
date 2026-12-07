@@ -80,3 +80,7 @@ reports/
 # MCPB pack staging + bundles (exact copy of src/, never commit)
 mcpb/src/
 *.mcpb
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
