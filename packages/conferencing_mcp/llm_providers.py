@@ -103,7 +103,7 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
         "models_path": "/models",
         "tag_style": "openai",
         "key_env": "DEEPSEEK_API_KEY",
-        "curated": ["deepseek-v4-flash", "deepseek-v4-pro"],
+        "curated": ["deepseek-flash"],
     },
     {
         "id": "openrouter",
