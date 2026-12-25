@@ -16,7 +16,6 @@ if (-not (Test-Path -LiteralPath $FleetStartPath)) {
 
 if (-not $env:LIVEKIT_URL) { $env:LIVEKIT_URL = "ws://127.0.0.1:15580" }
 if (-not $env:LIVEKIT_API_KEY) { $env:LIVEKIT_API_KEY = "devkey" }
-if (-not $env:LIVEKIT_API_SECRET) { $env:LIVEKIT_API_SECRET = "dev-secret-0123456789abcdef-0123456789abcdef" }
 if (-not $env:REDIS_HOST) { $env:REDIS_HOST = "127.0.0.1" }
 if (-not $env:REDIS_PORT) { $env:REDIS_PORT = "16379" }
 if (-not $env:OLLAMA_BASE_URL) { $env:OLLAMA_BASE_URL = "http://127.0.0.1:11434/v1" }

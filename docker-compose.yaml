@@ -24,8 +24,8 @@ services:
     environment:
       - NEXT_PUBLIC_LIVEKIT_URL=ws://localhost:15580
       - LIVEKIT_API_KEY=${LIVEKIT_API_KEY:-devkey}
-      # Dev default must match keys: in livekit.yaml
-      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET:-dev-secret-0123456789abcdef-0123456789abcdef}
+      # Required in .env; must match keys: in livekit.yaml
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET in .env}
       - HOSTNAME=0.0.0.0
       - OLLAMA_HOST=http://host.docker.internal:11434
       # Dev default: no Authentik wall (override with AUTH_DISABLED=false +
@@ -44,8 +44,8 @@ services:
       # Native NSSM LiveKitSFU on the host (compose must NOT bind :15580 itself).
       - LIVEKIT_URL=ws://host.docker.internal:15580
       - LIVEKIT_API_KEY=${LIVEKIT_API_KEY:-devkey}
-      # Dev default must match keys: in livekit.yaml
-      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET:-dev-secret-0123456789abcdef-0123456789abcdef}
+      # Required in .env; must match keys: in livekit.yaml
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET in .env}
       - OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
       - OLLAMA_MODEL=llama3.1:8b
       - REDIS_HOST=redis
@@ -61,7 +61,7 @@ services:
   # on first boot) and set AUTH_AUTHENTIK_ID / AUTH_AUTHENTIK_SECRET / AUTH_DISABLED=false
   # in apps/web/.env.local. See docs/CONFIGURATION.md "Authentication — Authentik, explained".
   authentik:
-    image: ghcr.io/goauthentik/server:stable
+    image: ghcr.io/goauthentik/server:2026.8.5
     command: server
     ports:
       - "9000:9000"
@@ -77,7 +77,7 @@ services:
     restart: always
 
   authentik-worker:
-    image: ghcr.io/goauthentik/server:stable
+    image: ghcr.io/goauthentik/server:2026.8.5
     command: worker
     environment:
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:-change-me}
