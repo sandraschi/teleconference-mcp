@@ -43,9 +43,9 @@ rtc:
 #   job_restart_policy: always   # restart Visio agent on crash (v1.10)
 
 keys:
-  # DEV DEFAULT. Production: replace with a fresh secret AND update every client
-  # (apps/web .env LIVEKIT_API_SECRET, compose defaults) or tokens are rejected.
-  devkey: dev-secret-0123456789abcdef-0123456789abcdef
+  # Copy this file to livekit.yaml (git-ignored) and put a fresh secret here: openssl rand -hex 32
+  # Set the same value as LIVEKIT_API_SECRET in .env and apps/web/.env.local or tokens are rejected.
+  devkey: replace-with-your-generated-secret
 
 logging:
   level: info

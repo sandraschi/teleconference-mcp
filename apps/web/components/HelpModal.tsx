@@ -87,8 +87,8 @@ const helpSections: HelpSection[] = [
             Important
           </h5>
           <p className="text-gray-400 text-sm mt-2">
-            LiveKit is the LiveKitSFU service on the host, port 15580. A second PC cannot use ws://localhost:15580.
-            See &quot;Another PC&quot; in this help.
+            LiveKit is the LiveKitSFU service on the host, port 15580. A second PC cannot use ws://localhost:15580. See
+            &quot;Another PC&quot; in this help.
           </p>
         </div>
 
@@ -137,14 +137,12 @@ const helpSections: HelpSection[] = [
         </ul>
 
         <h4 className="font-semibold text-white mt-4">Usual: both PCs on the same Tailscale tailnet</h4>
-        <p className="text-gray-400">
-          A normal dev PC has no fixed public address. Tailscale is the path to use.
-        </p>
+        <p className="text-gray-400">A normal dev PC has no fixed public address. Tailscale is the path to use.</p>
         <ol className="list-decimal list-inside space-y-2 text-gray-400">
           <li>On the host, note tailscale ip -4.</li>
           <li>
-            In livekit.yaml set rtc.node_ip to that 100.x address. Leave use_external_ip false. Restart with sc.exe
-            stop LiveKitSFU, then sc.exe start LiveKitSFU.
+            In livekit.yaml set rtc.node_ip to that 100.x address. Leave use_external_ip false. Restart with sc.exe stop
+            LiveKitSFU, then sc.exe start LiveKitSFU.
           </li>
           <li>Allow the ports above inbound. Limiting the rule to the Tailscale interface is enough.</li>
           <li>
@@ -156,8 +154,8 @@ const helpSections: HelpSection[] = [
 
         <h4 className="font-semibold text-white mt-4">Unusual: the host has a fixed public IP</h4>
         <p className="text-gray-400">
-          A fixed public IP is unusual for a dev PC. This fleet host, Goliath, has one. Use it only when
-          Tailscale is not available.
+          A fixed public IP is unusual for a dev PC. This fleet host, Goliath, has one. Use it only when Tailscale is
+          not available.
         </p>
         <ol className="list-decimal list-inside space-y-2 text-gray-400">
           <li>Forward TCP 15580, TCP 15581, UDP 15582, and UDP 50000-60000 from the router to the host.</li>
@@ -170,16 +168,16 @@ const helpSections: HelpSection[] = [
             scheme stays ws://.
           </li>
           <li>
-            The dev secret is in the repo. Anyone who can open port 15580 can mint a token. Prefer Tailscale. If you
-            publish the port, replace keys.devkey and every LIVEKIT_API_SECRET first.
+            The secret lives only in livekit.yaml and your .env files. Anyone who has it and can open port 15580 can
+            mint a token. Prefer Tailscale, and never reuse the old secret that was once committed to the repo.
           </li>
         </ol>
 
         <div className="bg-blue-900/30 border border-blue-800 rounded-lg p-4 mt-4">
           <h5 className="font-semibold text-blue-400">Black tiles, room says connected</h5>
           <p className="text-gray-400 text-sm mt-2">
-            Signaling worked and UDP did not. Check the firewall, the router forward, and that node_ip is an address
-            the guest can route. A virtual adapter such as 172.26.x is not reachable from the other PC.
+            Signaling worked and UDP did not. Check the firewall, the router forward, and that node_ip is an address the
+            guest can route. A virtual adapter such as 172.26.x is not reachable from the other PC.
           </p>
         </div>
       </div>

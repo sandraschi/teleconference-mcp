@@ -84,3 +84,6 @@ mcpb/src/
 # editor and agent backup files
 *.bak-*
 *.bak_*
+
+# LiveKit server config holds the API secret; livekit.example.yaml is the tracked template
+/livekit.yaml
