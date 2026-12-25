@@ -63,10 +63,9 @@ logger = logging.getLogger("ag-visio-agent")
 
 load_dotenv()
 
-# Dev defaults match livekit.yaml and the published Redis port. Real env wins.
+# Dev defaults; real env wins. LIVEKIT_API_SECRET has no default: set it in .env (must match livekit.yaml).
 os.environ.setdefault("LIVEKIT_URL", "ws://127.0.0.1:15580")
 os.environ.setdefault("LIVEKIT_API_KEY", "devkey")
-os.environ.setdefault("LIVEKIT_API_SECRET", "dev-secret-0123456789abcdef-0123456789abcdef")
 os.environ.setdefault("REDIS_HOST", "127.0.0.1")
 os.environ.setdefault("REDIS_PORT", "16379")
 os.environ.setdefault("OLLAMA_MODEL", "llama3.1:8b")

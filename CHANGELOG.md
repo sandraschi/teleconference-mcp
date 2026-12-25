@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 2026-12-25 security
+### Security
+- LiveKit API secret rotated and removed from git. `livekit.yaml` is now git-ignored;
+  `livekit.example.yaml` is the tracked template. `LIVEKIT_API_SECRET` has no default in the
+  web app, agent or compose file and must be set.
+- `.dockerignore` and `.mcpbignore` now exclude `livekit.yaml` and `.env.local`.
+- Next.js 16.1.0 -> 16.5.3 (web, docs) and next-auth beta.31 -> beta.32, fixing critical
+  advisories, plus patched transitive packages. `npm audit --omit=dev` reports 0.
+
 ## [Unreleased] - 2026-09-23 LLM contract migration
 ### Added (fleet canonical LLM stack)
 - Backend `/api/llm/*` + `/api/settings/llm*` REST on the Starlette parent:

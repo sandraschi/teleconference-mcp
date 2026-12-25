@@ -72,7 +72,7 @@ rtc:
   #   allow_restricted_peer_cidrs: []
   #   deny_peer_cidrs: []
 keys:
-  devkey: secret
+  devkey: <your secret, from: openssl rand -hex 32>
 logging:
   level: info
   # json: true   # structured logging (v1.10+)
@@ -89,7 +89,7 @@ logging:
 | `rtc.port_range_end` | 60000 | Last UDP port for WebRTC media |
 | `rtc.stun_servers` | Google STUN | Public STUN for NAT traversal |
 | `rtc.turn.enabled` | false | Enable for production behind NAT |
-| `keys` | devkey/secret | Replace with production secrets |
+| `keys` | placeholder | Copy `livekit.example.yaml` to `livekit.yaml` (git-ignored) and set a fresh secret |
 | `logging.level` | info | Set to `debug` for troubleshooting |
 | `logging.json` | false | Structured JSON logging (v1.10+) |
 | `tracing.enabled` | false | OpenTelemetry to Jaeger/OTLP (v1.9.11+) |
@@ -116,7 +116,7 @@ takes the port from `LiveKitSFU` and the service dies. Start the native service:
 sc.exe start LiveKitSFU
 ```
 
-> **Note:** `teleoperator-mcp/scripts/install-livekit-service.ps1` is the canonical service installer. Keep `livekit.yaml` in this repo as the single source of config truth.
+> **Note:** `teleoperator-mcp/scripts/install-livekit-service.ps1` is the canonical service installer. The service reads the git-ignored `livekit.yaml` in this repo; on a fresh clone, create it from `livekit.example.yaml` first.
 
 ---
 
@@ -142,7 +142,7 @@ LiveKit rooms are managed via the **conferencing-mcp** server, which wraps the `
 ```
 LIVEKIT_URL=ws://localhost:15580
 LIVEKIT_API_KEY=devkey
-LIVEKIT_API_SECRET=secret
+LIVEKIT_API_SECRET=<same secret as livekit.yaml>
 ```
 
 These must match the keys in `livekit.yaml`.

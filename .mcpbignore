@@ -34,3 +34,7 @@ mcpb/src/
 *.mcpb
 logs/
 *.log
+.env.local
+**/.env.local
+**/.env
+livekit.yaml

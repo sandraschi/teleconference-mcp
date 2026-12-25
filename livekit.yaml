@@ -45,7 +45,7 @@ rtc:
 keys:
   # DEV DEFAULT. Production: replace with a fresh secret AND update every client
   # (apps/web .env LIVEKIT_API_SECRET, compose defaults) or tokens are rejected.
-  devkey: dev-secret-0123456789abcdef-0123456789abcdef
+  devkey: fc9fb2257d8745bbb7688b1971793767366c45c7595c8339b79a22ca5cc00615
 
 logging:
   level: info

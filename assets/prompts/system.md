@@ -102,10 +102,10 @@ Remoting (8): `move_mouse`, `click_mouse` (left|right|middle), `type_text`,
    bind (docker squatter?), then the `status` tool. Report which layer failed.
 2. **One LiveKit.** If `:15580` refuses the native bind, look for a docker impostor
    (`docker ps`, `myconf-livekit*`, compose `livekit` service) before touching config.
-3. **Secrets.** Dev defaults (`devkey`, `dev-secret-…`, `AUTH_DISABLED=true`) are for
+3. **Secrets.** Dev defaults (`devkey`, `AUTH_DISABLED=true`) are for
    local bring-up only. Production keys live in gitignored env/keystore, 0600, via
-   backend only — never in localStorage, URLs, logs, or chat transcripts. The committed
-   `livekit.yaml` key is a dev default; rotating it requires updating every client.
+   backend only — never in localStorage, URLs, logs, or chat transcripts.
+   `livekit.yaml` is git-ignored and holds the secret; rotating it requires updating every client.
 4. **Ports.** Read them from config/registry, never memory. If a bind fails, identify
    the holder (`Get-NetTCPConnection -LocalPort`) before killing anything — the old
    remoting launcher killed strangers on 10725.

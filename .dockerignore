@@ -9,3 +9,9 @@ env.production.local
 *.log
 **/venv
 **/__pycache__
+
+# local secrets
+**/.env
+**/.env.local
+**/.env.*.local
+livekit.yaml

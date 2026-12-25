@@ -106,7 +106,7 @@ Goliath has one. Most dev PCs do not. Use this only when Tailscale is not availa
 1. On the router, forward TCP 15580, TCP 15581, UDP 15582, and UDP 50000-60000 to the host.
 2. In `livekit.yaml`, set `rtc.use_external_ip: true`, or set `rtc.node_ip` to that public address. Restart `LiveKitSFU`.
 3. The guest uses the same `.env.local` as above, with `NEXT_PUBLIC_LIVEKIT_URL=ws://<public-ipv4>:15580`. This repo does not terminate TLS, so the scheme stays `ws://`.
-4. The dev API secret is in this repo. Anyone who can open port 15580 can mint a token with that secret. Prefer Tailscale. If you do publish the port, replace `keys.devkey` in `livekit.yaml` and the same value in every `LIVEKIT_API_SECRET` before the forward goes live.
+4. The API secret lives only in your git-ignored `livekit.yaml` and `.env` files. Anyone who has it and can reach port 15580 can mint a token. Prefer Tailscale. A secret committed before 2026-12-25 is public: never reuse it.
 
 ### If the room connects and the video stays black
 
