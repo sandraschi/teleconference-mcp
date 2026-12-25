@@ -15,9 +15,9 @@ matches the server (`ws://localhost:15580`); `Test-NetConnection 127.0.0.1 -Port
 
 ## "Invalid token" / 401 from /api/discovery, /api/token, /api/egress
 **Cause**: API key/secret mismatch between web env and `livekit.yaml` keys.
-**Fix**: All web server routes read `lib/livekit-server.ts` (env first, dev default = yaml value).
-Align `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` on both sides, restart web. Compose defaults
-already match the yaml.
+**Fix**: All web server routes read `lib/livekit-server.ts` (env only; the secret has no default).
+Align `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` on both sides, restart web. Compose reads the
+secret from the root `.env`.
 
 ## Auth.js MissingSecret / /api/auth/session 500 in dev
 **Cause**: Auth.js requires a secret on every request when `AUTH_SECRET` is unset.
